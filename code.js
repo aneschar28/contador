@@ -44,7 +44,7 @@ async function send(user, ticket, type) {
             saver.push([user, ticket, type]);
             storeCounters();
 
-            alert(`Ticket ${ticket} was NOT logged to Excel. Please try again.`);
+           alert(`Ticket ${ticket} saved locally. It will be sent to Excel automatically.`);
         } else {
             refreshTopAgent();
         }
@@ -55,7 +55,7 @@ async function send(user, ticket, type) {
         saver.push([user, ticket, type]);
         storeCounters();
 
-        alert(`Ticket ${ticket} was NOT logged to Excel (network error). Please try again.`);
+        alert(`Ticket ${ticket} saved locally. It will be sent to Excel automatically.`);
     }
 }
 
@@ -159,7 +159,7 @@ function resetCounters() {
     localStorage.setItem("Chats", 0);
     localStorage.setItem("Outbound", 0);
     localStorage.setItem("numbers", JSON.stringify([]));
-    localStorage.setItem("nosend", JSON.stringify([]));
+    
     
 }
 
@@ -180,7 +180,7 @@ function incrementSolvedCount (){
     const category = 'Email Updated'
     counter_Solved++
     showHistory(category)
-    send(userNameDisplay.innerText,ticketNumber.value,category);
+    send(userNameDisplay.innerText,Number(ticketNumber.value.replace(/\D/g, "")),category);
     storeCounters();
     ticketNumber.value ='';
     
@@ -195,7 +195,7 @@ function incrementChatsCount (){
     const category = 'Chat'
     counter_Chats++
     showHistory(category)
-    send(userNameDisplay.innerText,ticketNumber.value,category)
+    send(userNameDisplay.innerText,Number(ticketNumber.value.replace(/\D/g, "")),category);
     storeCounters();
     ticketNumber.value ='';
 
@@ -209,7 +209,7 @@ function incrementOutboundCount (){
     const category = 'Call'
     counter_Outbound++;
     showHistory(category)
-    send(userNameDisplay.innerText,ticketNumber.value,category)
+    send(userNameDisplay.innerText,Number(ticketNumber.value.replace(/\D/g, "")),category);
     storeCounters();
     ticketNumber.value ='';
 
@@ -270,7 +270,7 @@ resetmemory.addEventListener("click", function() {
     counter_Chats = 0;
     counter_Outbound = 0;
     ticketNumberHistory = [];
-    saver = [];
+
 
     solvedQuantity.innerText = 0;
     chatsQuantity.innerText = 0;
@@ -341,8 +341,4 @@ setInterval(async function() {
     }
 
 }, 300000);
-
-
-
-
 
