@@ -108,7 +108,7 @@ let data = 0;             // top agent's ticket count today, from Excel
 let topAgentName = "";    // top agent's name today, from Excel
 
 
-function progress(solved, chats, outbound, best, goal = 25) {
+function progress(solved, chats, outbound, best, goal = 40) {
 
     const total = solved + chats + outbound;
     const percentage = Math.round((total * 100) / goal);
